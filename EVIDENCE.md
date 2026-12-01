@@ -20,7 +20,7 @@ submit the final CI run as a separate PDF or screenshot.
 - Reused lab files, tests and examples: `.git/`, `.github/`, `.pytest_cache/`, `__pycache__/`, `data/`, `.gitignore`, `batch_calculator.py`, `batch_runner.py`, `calculator.py`, `check.sh`, `DOCKERFILE`, `exam.uraz`, `HANDOVER.md`, `math_exam.py`, `requirements-dev.txt`, `run.sh`, `test_calculator.py`
 - Feature branch and PR:
   - Feature branch: `coursework`
-  - PR: https://github.com/vnzu/calculator/pull/2, `evidence/pr.png`
+  - PR: https://github.com/vnzu/calculator-coursework/pull/2, `evidence/pr-initial.png`
 - Self-review: [what you checked in the diff and the outcome]
 
 ## 2. Test failure, diagnosis and fix
@@ -28,13 +28,34 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test:
+  - Requirement: `R1`
+  - Retained test: `test_batch_calculator.py::test_add`
+- Expected result and actual failure: The test is meant to return the tuple `("OK", 5, "")` but instead raises `NotImplementedError` as at this point, the feature has not been implemented
+- Before/fix commits:
+  - Before: `078835431510084b338d6d2952b4bd042c3e8a06`
+  - Fix: `4b7710c9759fbb3587450fc487c83e0d291451ee`
+- Failing/passing local runs:
+  - Failing run: `evidence/local-before.txt`
+  - Passing run: `evidence/local-after.txt`
+- Failing/passing CI runs:
+  - Failing CI run:
+    - URL: https://github.com/vnzu/calculator-coursework/actions/runs/46747371688
+    - Commit: `078835431510084b338d6d2952b4bd042c3e8a06`
+    - Saved file: `evidence/ci-before.png`
+  - Passing CI run:
+    - URL: https://github.com/vnzu/calculator-coursework/actions/runs/46753797864
+    - Commit: `4b7710c9759fbb3587450fc487c83e0d291451ee`
+    - Saved file: `evidence/ci-after.png`
+- CI diagnosis:
+  - Event: `pull_request`
+  - Runner: `ubuntu-latest`
+  - Job: `tests`
+  - Failed step: `Run the tests`
+  - Log message: 
+    - NotImplementedError: Complete process_calculation for the coursework
+    - batch_calculator.py:21: NotImplementedError
+- Cause and implementation fix: The CI run failed because the feature was not implemented, this was fixed by implementing `batch_calculator.py::process_calculation` using the original calculator functions. The retained test was not changed
 
 ## 3. Repeatable checks and local hook
 
