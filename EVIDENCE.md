@@ -31,9 +31,10 @@ missing feature is acceptable; retain the test in the final suite.
 - Requirement and retained test:
   - Requirement: `R1`
   - Retained test: `test_batch_calculator.py::test_add`
-- Expected result and actual failure: The test is meant to return the tuple `("OK", 5, "")` but instead raises `NotImplementedError` as at this point, the feature has not been implemented
+- Expected result and actual failure: `("OK", 10, "")` should be returned but instead `NotImplementedError` is raised. At this point `process_calculation` has not been implemented
 - Before/fix commits:
   - Before: `078835431510084b338d6d2952b4bd042c3e8a06`
+    - Note: `test_batch_calculator.py::test_add` had to be corrected (in commit `078835431510084b338d6d2952b4bd042c3e8a06` containing only the corrected test) from checking that the result was the string `"10"` to the float/integer `10` as I was in the process of writing `process_calculation`. The newly corrected test was run before `process_calculation` was finished with the draft of `process_calculation` commented out (with `NotImplementedError` still being raised) but was not committed. The test wasn't changed again before commit `4b7710c9759fbb3587450fc487c83e0d291451ee`
   - Fix: `4b7710c9759fbb3587450fc487c83e0d291451ee`
 - Failing/passing local runs:
   - Failing run: `evidence/local-before.txt`
@@ -48,14 +49,14 @@ missing feature is acceptable; retain the test in the final suite.
     - Commit: `4b7710c9759fbb3587450fc487c83e0d291451ee`
     - Saved file: `evidence/ci-after.png`
 - CI diagnosis:
-  - Event: `pull_request`
+  - Event: `push`
   - Runner: `ubuntu-latest`
   - Job: `tests`
   - Failed step: `Run the tests`
   - Log message: 
     - NotImplementedError: Complete process_calculation for the coursework
     - batch_calculator.py:21: NotImplementedError
-- Cause and implementation fix: The CI run failed because the feature was not implemented, this was fixed by implementing `batch_calculator.py::process_calculation` using the original calculator functions. The retained test was not changed
+- Cause and implementation fix: The CI run failed because `process_calculation` was not implemented and raised `NotImplementedError`. I fixed this by implementing `batch_calculator.py::process_calculation` using the original calculator functions. The retained test was not changed between the before and fix commit
 
 ## 3. Repeatable checks and local hook
 
